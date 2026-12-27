@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="__TOKEN__">
+<title>Installio</title>
+<link rel="icon" href="/ui/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/ui/app.css">
+<link rel="stylesheet" href="/ui/audio.css">
+<link rel="stylesheet" href="/ui/phone.css">
+<link rel="stylesheet" href="/ui/clips.css">
+<link rel="stylesheet" href="/ui/watch.css">
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <div class="left">
+  <span class="brand"><img src="/ui/logo.svg" alt="">Installio</span>
+  <nav class="tabs" aria-label="Main">
+    <button type="button" id="tab-download" aria-pressed="true">Download</button>
+    <button type="button" id="tab-audio" aria-pressed="false">Audio tools</button>
+    <button type="button" id="tab-clips" aria-pressed="false">Clips</button>
+    <button type="button" id="tab-phone" aria-pressed="false">Phone</button>
+  </nav>
+  </div>
+  <div class="where">
+    <span id="free" class="muted"></span>
+    <button type="button" class="btn" id="open-base" title="Open the folder">Open folder</button>
+    <button type="button" class="btn" id="pick-base">Change folder</button>
+  </div>
+</header>
+
+<main id="view-download">
+  <form id="paste-form" class="paste">
+    <input id="link" aria-label="Paste a link" placeholder="Paste a link from YouTube, Instagram, TikTok, X and more" autocomplete="off" spellcheck="false">
+    <button type="button" class="btn" id="paste">Paste</button>
+  </form>
+  <p id="note" class="note" role="status" hidden></p>
+
+  <section id="card" class="card" aria-label="Choose what to save" hidden>
+    <div class="art"><div class="picture"><img id="art-back" class="back" alt=""><img id="art" alt=""><button type="button" id="watch" class="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch</button></div><div class="caption"><h1 id="title"></h1><p id="about"></p></div></div>
+    <div class="choose">
+      <div id="matches" class="matches" role="group" aria-label="Choose the right song"></div>
+      <div id="qualities" class="qualities" role="group" aria-label="Quality"></div>
+      <div class="options">
+        <label id="row-audio"><input type="checkbox" id="opt-audio" checked><span>Separate audio file</span><span class="muted" id="size-audio"></span></label>
+        <label><input type="checkbox" id="opt-split"><span>Split voice and background</span><span class="muted" id="size-split"></span></label>
+        <label id="row-h264"><input type="checkbox" id="opt-h264" checked><span>Convert so editing software opens it</span><span class="muted">H.264</span></label>
+        <label><input type="checkbox" id="opt-trim"><span>Only save part of it</span></label>
+        <div id="trim" class="trim" hidden>
+          <label>From <input id="from" value="0:00" inputmode="decimal"></label>
+          <label>to <input id="to" inputmode="decimal"></label>
+          <span id="trim-length" class="muted"></span>
+        </div>
+      </div>
+      <div class="line">
+        <div id="folders" class="folders" role="group" aria-label="Folder"></div>
+        <select id="format" aria-label="Audio format"><option value="wav">WAV</option><option value="mp3">MP3</option></select>
+      </div>
+      <button type="button" id="go" class="go"><span>Download</span><span id="total"></span></button>
+    </div>
+  </section>
+
+  <section aria-label="Queue" class="queue">
+    <div class="line"><h2>Queue</h2><button type="button" class="btn quiet" id="clear">Clear finished</button></div>
+    <div id="jobs"></div>
+    <p id="empty" class="muted">Nothing here yet. Links you download show up here, and the queue is kept if you close the app.</p>
+  </section>
+</main>
+<main id="view-audio" hidden></main>
+<main id="view-clips" hidden></main>
+<main id="view-phone" hidden></main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+// Choices are kept by the app, because this page's own storage is emptied when the window closes
+for (const [k, v] of Object.entries(__CHOICES__)) localStorage.setItem(k, v);
+{ const set = localStorage.setItem.bind(localStorage), token = document.querySelector('meta[name=token]').content;
+  Storage.prototype.setItem = function (k, v) { if (localStorage.getItem(k) === String(v)) return; set(k, v);
+    fetch('/api/remember', {method: 'POST', headers: {'X-Token': token, 'Content-Type': 'application/json'}, body: JSON.stringify({key: k, value: String(v)})}).catch(() => {}); }; }
+</script>
+<script src="/ui/worklet.js"></script>
+<script src="/ui/player.js"></script>
+<script src="/ui/audio.js"></script>
+<script src="/ui/clips.js"></script>
+<script src="/ui/phone.js"></script>
+<script src="/ui/watch.js"></script>
+<script src="/ui/download.js"></script>
+</body>
+</html>

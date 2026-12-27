@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Downloaded AI model files (hundreds of MB, fetched on first use)
+models/
+
+# Downloads and private app data
+downloads/
+.multi-downloader/
+phone.json
+.env*
+*.log
+
+# Parts of the bundled segno package that the app does not use
+vendor/.lock
+vendor/bin/
+vendor/share/

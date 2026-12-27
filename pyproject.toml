@@ -1,0 +1,21 @@
+[project]
+name = "multi-downloader"
+version = "0.1.0"
+description = "Personal local media downloader and audio tools"
+requires-python = ">=3.12,<3.13"
+dependencies = ["yt-dlp[default,curl-cffi]", "ytmusicapi", "requests", "audio-separator[gpu]", "torch", "torchvision", "pywebview", "bottle"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
