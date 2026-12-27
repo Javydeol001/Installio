@@ -75,6 +75,10 @@ TikTok links only work where TikTok is available. In India and other places that
 
 Only download things you own or have permission to save, and follow each site's rules. Installio is not connected to any of the sites it supports.
 
+## Support
+
+If Installio helps you, you can [buy me a coffee](https://buymeacoffee.com/forox1).
+
 ## Credits
 
 Built with [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org/), [python-audio-separator](https://github.com/nomadkaraoke/python-audio-separator), [pywebview](https://pywebview.flowrl.com/) and [ytmusicapi](https://github.com/sigma67/ytmusicapi). The QR code library [segno](https://github.com/heuer/segno) is included in `vendor` under its own BSD license.
